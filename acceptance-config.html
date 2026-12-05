@@ -1107,7 +1107,6 @@ function rowsListHTML(M){var e=M.err,lock=!isFixable(M.f.biz);
         +'<div class="c'+(e['r:'+i+':std']?' err':'')+'">'+ctlTA('r:'+i+':std',r.std,'全部合格得满分，有一项不合格，该项不得分')+'</div>'
         +'<div class="c"><button class="a-btn link danger" data-mact="del-row" data-i="'+i+'">删除</button></div>'
         +(errs?'<div class="msg">'+esc(errs)+'</div>':'')
-        +(M.auto[i]?'<div class="note warn">分值改为 '+r.s+' 后，打分规则已从「不合格自定义扣分」回落为「不合格默认 0 分」</div>':'')
         +'</div>';}).join('')+'</div>';}
 function namesHTML(M){var e=M.err;
   return namesHead(M)
@@ -1303,7 +1302,7 @@ function removeArea(name){var cnt=WORK.nodes.filter(function(n){return n.area===
   S.modal=null;S.confirm=null;S.changes++;render();
   toast('删除成功',undefined,'success');}
 function withdraw(){WORK=clone(BASE);S.changes=0;S.confirm=null;S.modal=null;S.selArea=null;render();
-  toast('撤回成功',undefined,'success');}
+  toast('已撤回修改',undefined,'success');}
 function setDraft(on){
   if(!on){ WORK=clone(BASE); S.changes=0; S.selArea=null; render(); toast(); return; }
   WORK=clone(BASE);
