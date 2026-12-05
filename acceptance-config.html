@@ -1303,7 +1303,7 @@ function removeArea(name){var cnt=WORK.nodes.filter(function(n){return n.area===
   S.modal=null;S.confirm=null;S.changes++;render();
   toast('删除成功',undefined,'success');}
 function withdraw(){WORK=clone(BASE);S.changes=0;S.confirm=null;S.modal=null;S.selArea=null;render();
-  toast();}
+  toast('撤回成功',undefined,'success');}
 function setDraft(on){
   if(!on){ WORK=clone(BASE); S.changes=0; S.selArea=null; render(); toast(); return; }
   WORK=clone(BASE);
